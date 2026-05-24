@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>番茄钟 - 专注效率工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>番茄钟</h1>
+
+        <div class="mode-switcher">
+            <button class="mode-btn active" data-mode="pomodoro">专注</button>
+            <button class="mode-btn" data-mode="shortBreak">短休息</button>
+            <button class="mode-btn" data-mode="longBreak">长休息</button>
+        </div>
+
+        <div class="timer-container">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+                <circle class="progress-ring-fill" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="timer-display">25:00</div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn primary" id="startBtn">开始</button>
+            <button class="control-btn" id="pauseBtn" style="display:none">暂停</button>
+            <button class="control-btn" id="resetBtn">重置</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="completedCount">0</span>
+                <span class="stat-label">已完成</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalFocusTime">0</span>
+                <span class="stat-label">专注分钟</span>
+            </div>
+        </div>
+
+        <div class="task-section">
+            <input type="text" id="taskInput" placeholder="当前专注的任务...">
+        </div>
+    </div>
+
+    <audio id="alarmSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZURE" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
